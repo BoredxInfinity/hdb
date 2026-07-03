@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 17th Birthday Suhani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0508;
+    --bg-2:#160a0f;
+    --red:#c1122f;
+    --red-deep:#7a0b1e;
+    --red-glow:#ff2e4e;
+    --rose-pink:#e0435f;
+    --stem:#1e4d2b;
+    --stem-light:#2f6e3f;
+    --cream:#f3e6e0;
+    --cream-dim:#cbb3ad;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(ellipse at 50% -10%, #2a0a14 0%, var(--bg) 55%) fixed;
+    color:var(--cream);
+    font-family:'Karla',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* ---------- Sticky header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    text-align:center;
+    padding:18px 16px 16px;
+    background:linear-gradient(180deg, rgba(13,5,8,.92) 0%, rgba(13,5,8,.75) 70%, rgba(13,5,8,0) 100%);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(193,18,47,.25);
+  }
+  header h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:clamp(1.5rem, 4.5vw, 2.6rem);
+    letter-spacing:.03em;
+    color:var(--cream);
+    text-shadow:0 0 22px rgba(255,46,78,.35);
+  }
+  header h1 .red{color:var(--red-glow)}
+  header .rule{
+    width:120px;height:1px;margin:10px auto 0;
+    background:linear-gradient(90deg,transparent,var(--red),transparent);
+  }
+
+  /* ---------- Rose garden background ---------- */
+  #garden{
+    position:fixed; inset:0; z-index:0;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity 2.5s ease;
+  }
+  #garden.grow{opacity:1}
+  .stem-path{
+    fill:none;
+    stroke-linecap:round;
+  }
+  .bloom, .leaf{
+    opacity:0;
+    transform-origin:center;
+    transform-box:fill-box;
+  }
+  #garden.grow .stem-path{
+    animation:drawStem var(--dur,4s) ease-out forwards;
+    animation-delay:var(--delay,0s);
+  }
+  #garden.grow .bloom{
+    animation:bloomIn 1.6s cubic-bezier(.2,.9,.3,1.2) forwards;
+    animation-delay:var(--delay,2.5s);
+  }
+  #garden.grow .leaf{
+    animation:leafIn 1.2s ease-out forwards;
+    animation-delay:var(--delay,2s);
+  }
+  @keyframes drawStem{to{stroke-dashoffset:0}}
+  @keyframes bloomIn{
+    from{opacity:0; transform:scale(.15) rotate(-25deg)}
+    to{opacity:1; transform:scale(1) rotate(0deg)}
+  }
+  @keyframes leafIn{
+    from{opacity:0; transform:scale(.3)}
+    to{opacity:.95; transform:scale(1)}
+  }
+  #garden.grow .bloom.sway{
+    animation:bloomIn 1.6s cubic-bezier(.2,.9,.3,1.2) forwards, sway 7s ease-in-out infinite;
+    animation-delay:var(--delay,2.5s), calc(var(--delay,2.5s) + 1.6s);
+  }
+  @keyframes sway{
+    0%,100%{transform:scale(1) rotate(0deg)}
+    50%{transform:scale(1) rotate(3deg)}
+  }
+
+  /* floating petals */
+  .petal{
+    position:fixed; top:-4vh; z-index:1;
+    width:14px;height:18px;
+    background:radial-gradient(ellipse at 30% 30%, var(--rose-pink), var(--red-deep));
+    border-radius:80% 10% 80% 10%;
+    opacity:0;
+    pointer-events:none;
+  }
+  body.unlocked .petal{
+    animation:fall linear infinite;
+    animation-duration:var(--fd,12s);
+    animation-delay:var(--fdel,0s);
+  }
+  @keyframes fall{
+    0%{opacity:0; transform:translateY(-5vh) translateX(0) rotate(0deg)}
+    8%{opacity:.75}
+    100%{opacity:0; transform:translateY(108vh) translateX(var(--drift,40px)) rotate(340deg)}
+  }
+
+  /* ---------- Gate (name prompt) ---------- */
+  #gate{
+    position:fixed; inset:0; z-index:50;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    transition:opacity 1.2s ease, visibility 1.2s;
+  }
+  #gate.hidden{opacity:0; visibility:hidden}
+  .gate-box{
+    width:min(480px, 100%);
+    text-align:center;
+    padding:48px 36px;
+    border-radius:18px;
+    background:rgba(30,10,17,.45);
+    border:1px solid rgba(224,67,95,.35);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 0 60px rgba(193,18,47,.25), inset 0 0 40px rgba(122,11,30,.15);
+  }
+  .gate-box .rose-icon{font-size:2rem; display:block; margin-bottom:14px; filter:drop-shadow(0 0 10px rgba(255,46,78,.5))}
+  .gate-box p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.25rem, 3.4vw, 1.6rem);
+    font-weight:600;
+    font-style:italic;
+    margin-bottom:26px;
+    color:var(--cream);
+  }
+  .gate-box input{
+    width:100%;
+    padding:14px 18px;
+    font-family:'Karla',sans-serif;
+    font-size:1.05rem;
+    color:var(--cream);
+    text-align:center;
+    background:rgba(13,5,8,.55);
+    border:1px solid rgba(224,67,95,.45);
+    border-radius:10px;
+    outline:none;
+    transition:border-color .3s, box-shadow .3s;
+  }
+  .gate-box input::placeholder{color:rgba(203,179,173,.5)}
+  .gate-box input:focus{
+    border-color:var(--red-glow);
+    box-shadow:0 0 18px rgba(255,46,78,.35);
+  }
+  .gate-box .hint{
+    margin-top:16px;
+    font-family:'Karla',sans-serif;
+    font-size:.85rem;
+    font-style:normal;
+    color:var(--cream-dim);
+    min-height:1.2em;
+    opacity:0;
+    transition:opacity .3s;
+  }
+  .gate-box.wrong{animation:shake .45s ease}
+  .gate-box.wrong .hint{opacity:1}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-9px)}
+    40%{transform:translateX(9px)}
+    60%{transform:translateX(-6px)}
+    80%{transform:translateX(6px)}
+  }
+
+  /* ---------- Letter ---------- */
+  main{
+    position:relative; z-index:10;
+    display:none;
+    padding:140px 20px 90px;
+    max-width:820px;
+    margin:0 auto;
+  }
+  body.unlocked main{display:block; animation:riseIn 1.4s ease .4s both}
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(34px)}
+    to{opacity:1; transform:translateY(0)}
+  }
+  .letter{
+    background:rgba(22,10,15,.5);
+    border:1px solid rgba(224,67,95,.28);
+    border-radius:20px;
+    padding:clamp(28px, 6vw, 64px);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    box-shadow:0 24px 80px rgba(0,0,0,.55), 0 0 50px rgba(193,18,47,.12), inset 0 1px 0 rgba(243,230,224,.06);
+  }
+  .letter .salutation{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.7rem, 4.5vw, 2.4rem);
+    font-weight:700;
+    color:var(--red-glow);
+    text-align:center;
+    margin-bottom:8px;
+    text-shadow:0 0 24px rgba(255,46,78,.3);
+  }
+  .letter .sub{
+    text-align:center;
+    font-style:italic;
+    color:var(--cream-dim);
+    margin-bottom:38px;
+    font-size:.95rem;
+    letter-spacing:.08em;
+  }
+  .letter p{
+    font-size:1.06rem;
+    line-height:1.85;
+    margin-bottom:1.6em;
+    color:var(--cream);
+  }
+  .letter p b.hl{
+    color:var(--red-glow);
+    font-weight:700;
+    text-shadow:0 0 14px rgba(255,46,78,.25);
+  }
+  .letter .signoff{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;
+    font-style:italic;
+    font-weight:600;
+    color:var(--rose-pink);
+    text-align:right;
+    margin-top:44px;
+  }
+  .divider{
+    display:flex; align-items:center; gap:14px;
+    margin:34px 0; opacity:.7;
+  }
+  .divider::before,.divider::after{
+    content:""; flex:1; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(224,67,95,.5),transparent);
+  }
+  .divider span{color:var(--rose-pink); font-size:.9rem}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.2s !important}
+    .petal{display:none}
+    #garden.grow .stem-path{stroke-dashoffset:0 !important}
+    #garden.grow .bloom, #garden.grow .leaf{opacity:1 !important; transform:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Happy 17<span class="red">th</span> Birthday Suhani <span class="red">&#10087;</span></h1>
+  <div class="rule"></div>
+</header>
+
+<!-- Rose garden background -->
+<svg id="garden" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 900" aria-hidden="true">
+  <defs>
+    <radialGradient id="petalGrad" cx="38%" cy="34%" r="75%">
+      <stop offset="0%" stop-color="#e0435f"/>
+      <stop offset="55%" stop-color="#c1122f"/>
+      <stop offset="100%" stop-color="#5c0715"/>
+    </radialGradient>
+    <radialGradient id="petalGradDeep" cx="40%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#b7203b"/>
+      <stop offset="60%" stop-color="#7a0b1e"/>
+      <stop offset="100%" stop-color="#3f040e"/>
+    </radialGradient>
+    <linearGradient id="stemGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#143520"/>
+      <stop offset="100%" stop-color="#2f6e3f"/>
+    </linearGradient>
+
+    <!-- Intricate rose head: layered spiraling petals -->
+    <g id="roseHead">
+      <!-- outer petal ring -->
+      <g fill="url(#petalGradDeep)" stroke="#3f040e" stroke-width="1">
+        <path d="M0,-46 C26,-44 44,-26 46,0 C44,26 26,44 0,46 C-26,44 -44,26 -46,0 C-44,-26 -26,-44 0,-46 Z" opacity=".9"/>
+        <path d="M0,-46 C20,-58 46,-50 52,-28 C56,-10 46,8 30,14 C40,-8 30,-34 0,-46Z"/>
+        <path d="M46,0 C58,20 50,46 28,52 C10,56 -8,46 -14,30 C8,40 34,30 46,0Z"/>
+        <path d="M0,46 C-20,58 -46,50 -52,28 C-56,10 -46,-8 -30,-14 C-40,8 -30,34 0,46Z"/>
+        <path d="M-46,0 C-58,-20 -50,-46 -28,-52 C-10,-56 8,-46 14,-30 C-8,-40 -34,-30 -46,0Z"/>
+      </g>
+      <!-- mid petals -->
+      <g fill="url(#petalGrad)" stroke="#5c0715" stroke-width="1">
+        <path d="M0,-32 C18,-30 30,-18 32,0 C30,18 18,30 0,32 C-18,30 -30,18 -32,0 C-30,-18 -18,-30 0,-32Z"/>
+        <path d="M2,-30 C18,-36 34,-26 34,-8 C34,4 26,14 14,16 C24,0 20,-20 2,-30Z" opacity=".95"/>
+        <path d="M30,4 C36,20 26,36 8,36 C-4,36 -14,28 -16,16 C0,26 20,22 30,4Z" opacity=".95"/>
+        <path d="M-2,30 C-18,36 -34,26 -34,8 C-34,-4 -26,-14 -14,-16 C-24,0 -20,20 -2,30Z" opacity=".95"/>
+        <path d="M-30,-4 C-36,-20 -26,-36 -8,-36 C4,-36 14,-28 16,-16 C0,-26 -20,-22 -30,-4Z" opacity=".95"/>
+      </g>
+      <!-- inner spiral -->
+      <g fill="none" stroke="#f3a4b2" stroke-width="1.6" opacity=".85" stroke-linecap="round">
+        <path d="M0,-19 C12,-17 19,-9 19,1 C19,12 10,19 0,19 C-10,19 -18,11 -18,1 C-18,-8 -11,-15 -2,-15 C6,-15 13,-9 13,-1 C13,7 7,13 -1,13 C-8,13 -13,7 -13,0 C-13,-6 -8,-10 -2,-10 C4,-10 8,-6 8,0 C8,5 4,8 0,8 C-4,8 -7,5 -7,1 C-7,-2 -4,-5 0,-5 C3,-5 5,-3 5,0"/>
+      </g>
+      <circle cx="0" cy="0" r="3.4" fill="#f7c9d2"/>
+    </g>
+
+    <!-- Leaf -->
+    <g id="leafShape">
+      <path d="M0,0 C14,-16 40,-20 58,-8 C46,10 18,16 0,0 Z" fill="url(#stemGrad)" stroke="#0f2917" stroke-width="1"/>
+      <path d="M4,-2 C22,-8 40,-10 54,-7" fill="none" stroke="#8fce9f" stroke-width="1" opacity=".6"/>
+      <path d="M14,-5 L18,-12 M26,-7 L31,-14 M38,-8 L43,-13" stroke="#8fce9f" stroke-width=".8" opacity=".45"/>
+    </g>
+
+    <!-- Thorn -->
+    <path id="thorn" d="M0,0 L7,-9 L3,1 Z" fill="#1e4d2b" stroke="#0f2917" stroke-width=".6"/>
+  </defs>
+
+  <!-- ===== LEFT CLUSTER ===== -->
+  <path class="stem-path" style="--dur:4.5s;--delay:.2s" stroke="url(#stemGrad)" stroke-width="7"
+        stroke-dasharray="1200" stroke-dashoffset="1200"
+        d="M120,940 C100,760 180,640 140,480 C110,360 170,280 150,180"/>
+  <use href="#leafShape" class="leaf" style="--delay:1.6s" transform="translate(140,640) rotate(-30)"/>
+  <use href="#leafShape" class="leaf" style="--delay:2.2s" transform="translate(150,470) rotate(160) scale(.9)"/>
+  <use href="#thorn" transform="translate(128,730) rotate(-15) scale(1.6)"/>
+  <use href="#thorn" transform="translate(155,545) rotate(150) scale(1.6)"/>
+  <use href="#roseHead" class="bloom sway" style="--delay:3.6s" transform="translate(150,160) scale(1.25)"/>
+
+  <path class="stem-path" style="--dur:4s;--delay:.9s" stroke="url(#stemGrad)" stroke-width="6"
+        stroke-dasharray="1100" stroke-dashoffset="1100"
+        d="M250,940 C280,780 220,660 260,520 C290,420 250,360 270,300"/>
+  <use href="#leafShape" class="leaf" style="--delay:2.4s" transform="translate(255,600) rotate(200) scale(.85)"/>
+  <use href="#thorn" transform="translate(262,690) rotate(-20) scale(1.5)"/>
+  <use href="#roseHead" class="bloom sway" style="--delay:4.2s" transform="translate(272,280) scale(.95)"/>
+
+  <path class="stem-path" style="--dur:3.6s;--delay:1.5s" stroke="url(#stemGrad)" stroke-width="5"
+        stroke-dasharray="900" stroke-dashoffset="900"
+        d="M60,940 C70,820 30,720 70,600 C95,530 60,480 75,430"/>
+  <use href="#leafShape" class="leaf" style="--delay:2.9s" transform="translate(66,660) rotate(-40) scale(.75)"/>
+  <use href="#roseHead" class="bloom sway" style="--delay:4.6s" transform="translate(77,412) scale(.7)"/>
+
+  <!-- ===== RIGHT CLUSTER ===== -->
+  <path class="stem-path" style="--dur:4.5s;--delay:.4s" stroke="url(#stemGrad)" stroke-width="7"
+        stroke-dasharray="1200" stroke-dashoffset="1200"
+        d="M1320,940 C1350,760 1270,640 1310,480 C1340,360 1280,280 1300,190"/>
+  <use href="#leafShape" class="leaf" style="--delay:1.8s" transform="translate(1305,630) rotate(210) scale(1)"/>
+  <use href="#leafShape" class="leaf" style="--delay:2.4s" transform="translate(1310,460) rotate(-25) scale(.9)"/>
+  <use href="#thorn" transform="translate(1322,720) rotate(160) scale(1.6)"/>
+  <use href="#thorn" transform="translate(1300,540) rotate(-10) scale(1.6)"/>
+  <use href="#roseHead" class="bloom sway" style="--delay:3.8s" transform="translate(1298,170) scale(1.3)"/>
+
+  <path class="stem-path" style="--dur:4s;--delay:1.1s" stroke="url(#stemGrad)" stroke-width="6"
+        stroke-dasharray="1100" stroke-dashoffset="1100"
+        d="M1190,940 C1160,790 1220,670 1180,540 C1155,450 1195,380 1180,320"/>
+  <use href="#leafShape" class="leaf" style="--delay:2.6s" transform="translate(1185,610) rotate(-35) scale(.85)"/>
+  <use href="#thorn" transform="translate(1178,700) rotate(150) scale(1.5)"/>
+  <use href="#roseHead" class="bloom sway" style="--delay:4.4s" transform="translate(1178,300) scale(1)"/>
+
+  <path class="stem-path" style="--dur:3.6s;--delay:1.7s" stroke="url(#stemGrad)" stroke-width="5"
+        stroke-dasharray="900" stroke-dashoffset="900"
+        d="M1385,940 C1375,830 1415,730 1380,620 C1358,550 1390,500 1378,450"/>
+  <use href="#leafShape" class="leaf" style="--delay:3.1s" transform="translate(1382,680) rotate(190) scale(.75)"/>
+  <use href="#roseHead" class="bloom sway" style="--delay:4.8s" transform="translate(1376,432) scale(.72)"/>
+
+  <!-- ===== BOTTOM CENTER, low & subtle ===== -->
+  <path class="stem-path" style="--dur:3.4s;--delay:2s" stroke="url(#stemGrad)" stroke-width="5"
+        stroke-dasharray="700" stroke-dashoffset="700"
+        d="M620,940 C640,880 600,840 625,780"/>
+  <use href="#roseHead" class="bloom" style="--delay:4.9s" transform="translate(627,762) scale(.62)"/>
+  <path class="stem-path" style="--dur:3.4s;--delay:2.3s" stroke="url(#stemGrad)" stroke-width="5"
+        stroke-dasharray="700" stroke-dashoffset="700"
+        d="M830,940 C810,878 850,842 828,790"/>
+  <use href="#roseHead" class="bloom" style="--delay:5.2s" transform="translate(826,772) scale(.58)"/>
+</svg>
+
+<!-- Name gate -->
+<div id="gate">
+  <div class="gate-box" id="gateBox">
+    <span class="rose-icon">&#127801;</span>
+    <p>Whose the 17-year old everyone loves?<br>(Full name pls)</p>
+    <input type="text" id="nameInput" placeholder="type it here..." autocomplete="off" autofocus>
+    <div class="hint" id="hint">hmm... that's not quite it. try again &#10087;</div>
+  </div>
+</div>
+
+<!-- Letter -->
+<main>
+  <div class="letter">
+    <div class="salutation">To Suhani, on turning 17 &#127801;</div>
+    <div class="sub">a very long essay, from your very weird best friend</div>
+
+    <p>HIIIIIIIII GIRLLLLL OH MY FUCKINGGGG GODDDD UR 17!!!!!!!!!! I CANNOT BELIEVE ITTTT AAAAAAH THIS IS SO EXCITINGGGGG!!!! AND NOW ITS UR BIRTHDAYYYYYYY BROOO HOLY FUCKKKKK HOW COOL IS THAT!!!!! I love you so so so so so muchhhhhh and I cannot believe I get to be here to celebrate this crazyyyyyy point in ur life w you. NOW, lets get ts started!!</p>
+
+    <p>How do I even begin this? Do I really need to tell you how amazing you are, how you are the best person in the world, how your personality is literally so infectious it could be a pandemic, how ur so gorgeously aesthetic that you make Pinterest jealous? Do I reallyyyy need to say all of that? Because I am sure you know. The answer is&#8230;.. YES OFC DUHHHHH. All of that is so true and so much more. In I had it my way, there wouldn&#8217;t be only one day to celebrate you, the whole damn year should be about it cus HOLY FUCK UR AMAZING MAN. <b class="hl">You are honestly like the magical calm in my life.</b> Whenever I feel like crazy anxious or go into an overthinking frenzy, I try to calm myself with the thought of you cause doing that just makes me calmer. You make me feel so supported and loved it just calms me. Like I will literally hug the stuffed toy u got me for my bday so tightly and just be like &#8220;thanks for being there for me&#8221;. I look might be oversharing with TMI and creeping u out now but I just wanna show u how special u r to me. No one else in my life is to me what you are to me. <b class="hl">You are the calm, you are the excitement, and you are what makes me special.</b> If you still don&#8217;t understand how special you are to me, think that I think ur so wonderful that I literally have &#8216;periods&#8217; and think I am falling in love w u every month. THATS HOW SPECIAL I THINK YOU ARE.</p>
+
+    <div class="divider"><span>&#10087; &#127801; &#10087;</span></div>
+
+    <p>I love you so much, Suhani. Literally none of the words in this entire text will ever be enough to describe how much I love you. I wake up and check my phone to see Instagram notifications which I hope are from you, I go to sleep hoping I don&#8217;t miss any messages from you, and then the rest of the day I will spend every free moment thinking about how much I miss texting you (even tho its been like 5 min since the last message). I can acc tell u a secret in this cus im just kinda dumping everything out cus AAAAAH idk why. Idk if u notice but I will randomly like go to our Instagram blend and it messages u &#8220;Arav visited ur blend&#8221; or whatever. I don&#8217;t really do that for the blend, <b class="hl">I acc made it my like secret message for &#8216;I miss u&#8217;.</b> It acc happened on the 11th wayand grade trip when u didnt take ur phone. I thought messaging u &#8216;Hi&#8217; twenty times a day for whenever I missed you for 5 days straight would seem a little weird when u saw it. So, I just kept visiting our blend as like a subtle way of saying it ykwim. Now that I say it, it seems very odd and probably something I should just delete, but HEY it should be okay :))</p>
+
+    <p>Okay okay, enough about my stupid little weird things. I want to talk about you. That is what this whole thing is about. You and everything so so so wonderful that comes with that. If I were to describe you in 1 word, I would say <b class="hl">fierce</b>. Fierce in how much you believe in something when you truly do, fierce when your opinions and your self-respect, and fierce in how goddam hard-working you are. The last one, ik u gonna say ur lazy asf but u r truly like so so locked in and dedicated when u wanna be I think. Sometimes, when I procrastinate for like days and days, I literally think &#8220;okay start being like Suhani&#8221; because you are so dedicated when you want to be and I acc aspire to be like u. You have so so many amazing qualities that make me wanna be better. When I get nervous about doing something new, I think &#8220;would Suhani be afraid?&#8221;. Ur just so wow and im just like in awe.</p>
+
+    <p>That acc kinda takes me to my next point, how ur such a big and integral part of my life. You are so influential on me that even when I stand in my own room and look around, I feel like I just see you. The clothes in my closet are all definitely influences of u and ur relentless roasting of my acc amazing sense of style (okay fine maybe not amazing but fr I do try a lot harder when buying clothes just to like impress u, which now sounds rly sad saying it out loud). In addition to that, all of my favourite movies and series are recommendations from u. Can&#8217;t even go on my jiohotstar without being reminded at you. Or claude for that matter lol. OR REVISION DOJO LMAO. Everywhere I go, I see only you. You just make me wanna be better. I love u so much and I love to be reminded of you by every single thing. <b class="hl">You are my comfort space, Suhani.</b> I can be anywhere in the world. Completely alone and terrified. And the idea of you will be my safe sanctuary. I genuinely feel warmer and safer when I just even text you. Every day I want to hug you and never let go because you are acc just the feeling of home for me. You know, before I was blessed with your presence in my life, I thought I could survive without anyone on my own. But I cant. I need you. <b class="hl">Like fish needs water and trees need soil. I need you.</b> Whatever situation I am in, I will always need my best friend. Yk fuck that. <b class="hl">I need my sister.</b></p>
+
+    <div class="divider"><span>&#10087; &#127801; &#10087;</span></div>
+
+    <p>Okay, lets pause on a sappy stuff mb. I want to talk about you. You are 17 girl, that is so crazy. You were 15 when we first become friends. I can&#8217;t believe I have got to see you grow since then. You have only become more confident, more crazy, more pretty, and more amazing in that time. I know you say ill be the super successful one, but <b class="hl">I&#8217;m betting its you. You are so brilliant its crazy.</b> I hope you will always stay free and unrestricted, never letting anyone trap you in some place you don&#8217;t want to be in. Please continue to show the world ur awesome self.</p>
+
+    <p>Lets get back to sappy. I am so grateful to have you in my life. Every conversation I have with you everyday is such a blessing it acc makes me believe in God. The reason I want to write such long-ass essays for u is just to show u how much I love u. We do hav mostly online communication and maybe that can change later, but for now, I will keep writing you essays that will take u forever to finish if that shows u just how much I absolutely adore u. I feel like I still have more to say but I don&#8217;t know what. <b class="hl">You deserve the world, Suhani.</b> And I hope to give it to you because I love you so much.</p>
+
+    <p>I hope you enjoyed this. You are 17 now girl. That is so crazy. Im sure u hav a bunch of other essays to read, busy busy lady. So I&#8217;ll end mine here. If I didn&#8217;t say it enough already, I love you Suhani. <b class="hl">You are my best friend, my big sister, and my safe haven.</b> You are everything to me and I hope nothing but the best things in your life. You deserve them all.</p>
+
+    <div class="signoff">Your very weird and always best friend,<br>Arav &#127801;</div>
+  </div>
+</main>
+
+<script>
+  // floating petals
+  (function(){
+    for(let i=0;i<16;i++){
+      const p=document.createElement('div');
+      p.className='petal';
+      p.style.left=(Math.random()*100)+'vw';
+      p.style.setProperty('--fd',(9+Math.random()*10)+'s');
+      p.style.setProperty('--fdel',(Math.random()*12)+'s');
+      p.style.setProperty('--drift',((Math.random()*160)-80)+'px');
+      p.style.transform='scale('+(0.6+Math.random()*0.8)+')';
+      document.body.appendChild(p);
+    }
+  })();
+
+  const input=document.getElementById('nameInput');
+  const gate=document.getElementById('gate');
+  const gateBox=document.getElementById('gateBox');
+
+  function check(){
+    const val=input.value.trim().toLowerCase().replace(/\s+/g,' ');
+    if(val==='suhani mehta'){
+      gate.classList.add('hidden');
+      document.body.classList.add('unlocked');
+      document.getElementById('garden').classList.add('grow');
+      setTimeout(()=>{gate.style.display='none';},1300);
+    }else{
+      gateBox.classList.remove('wrong');
+      void gateBox.offsetWidth; // restart animation
+      gateBox.classList.add('wrong');
+    }
+  }
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter') check(); });
+  input.addEventListener('input',()=>{
+    // auto-unlock as soon as the correct name is fully typed
+    const val=input.value.trim().toLowerCase().replace(/\s+/g,' ');
+    if(val==='suhani mehta') check();
+  });
+</script>
+</body>
+</html>
